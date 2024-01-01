@@ -86,15 +86,16 @@ Le problème ici est que quand le client fait une requete vers www cela se tranf
 ## Résolution du problème 3
 
 Pour résoudre ce problème et sachant que c'est le dhcp qui fournit toutes les informations sur le réseau au poste directeur, on va donc aller dans son fichier dhcpd.conf et aller modifier l'information qui est mauvaise. On voit bien que dans les option domain-name, le dhcp donne comme info woodytoys.tab alors que ca devrait etre woodytoys.lab on va donc changer cela.
-<img width="545" alt="Capture d’écran 2024-01-01 à 19 35 19" src="https://github.com/leonderyckel/Troubleshooting-avanc-/assets/147375760/ef2497fc-f230-4db5-adae-18cb63562c24">
+<br><img width="545" alt="Capture d’écran 2024-01-01 à 19 35 19" src="https://github.com/leonderyckel/Troubleshooting-avanc-/assets/147375760/ef2497fc-f230-4db5-adae-18cb63562c24">
+<br><img width="406" alt="Capture d’écran 2024-01-01 à 19 37 26" src="https://github.com/leonderyckel/Troubleshooting-avanc-/assets/147375760/9441b30c-3e64-4a4b-af09-6c17e7219f1a">
 
-<img width="406" alt="Capture d’écran 2024-01-01 à 19 37 26" src="https://github.com/leonderyckel/Troubleshooting-avanc-/assets/147375760/9441b30c-3e64-4a4b-af09-6c17e7219f1a">
+- Ensuite quand l'on veut relancer le dhcpd il dit qu'il y a déjà un processus en cours il va donc falloir le kill en retrouvant le numéro du dhcpd avec la commande ps -A
+<br><img width="326" alt="Capture d’écran 2024-01-01 à 19 39 26" src="https://github.com/leonderyckel/Troubleshooting-avanc-/assets/147375760/b09be03a-29b3-44b2-b552-2d8f901c41ec">
 
-<img width="326" alt="Capture d’écran 2024-01-01 à 19 39 26" src="https://github.com/leonderyckel/Troubleshooting-avanc-/assets/147375760/b09be03a-29b3-44b2-b552-2d8f901c41ec">
-
-<img width="289" alt="Capture d’écran 2024-01-01 à 19 40 17" src="https://github.com/leonderyckel/Troubleshooting-avanc-/assets/147375760/bb00bce9-c64a-4d87-a28d-7fd1adbc0777">
-
-<img width="710" alt="Capture d’écran 2024-01-01 à 19 40 46" src="https://github.com/leonderyckel/Troubleshooting-avanc-/assets/147375760/92ec4af1-ef88-4567-b44a-6dc3010e1e3f">
+- Du coté de la machine directeur on va faire un dhclient -r qui va release la bail du dhcp actuel et on va en demander un nouveau avec dhclient pour avoir les informations à jour.
+<br><img width="289" alt="Capture d’écran 2024-01-01 à 19 40 17" src="https://github.com/leonderyckel/Troubleshooting-avanc-/assets/147375760/bb00bce9-c64a-4d87-a28d-7fd1adbc0777">
+- Ensuite quand on refait un links http://www on arrive bien sur la meme page que quand on fait avec www.woodytoys.lab c'est donc bon!
+<br><img width="710" alt="Capture d’écran 2024-01-01 à 19 40 46" src="https://github.com/leonderyckel/Troubleshooting-avanc-/assets/147375760/92ec4af1-ef88-4567-b44a-6dc3010e1e3f">
 
 
 
