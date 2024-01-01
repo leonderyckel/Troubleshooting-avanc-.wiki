@@ -9,11 +9,11 @@ Pourrez-vous faire en sorte que le directeur puisse à nouveau accéder à l'int
 - On va d'abord activer le dhcp pour que le poste client puisse avoir une adresse ip et ensuite on va activer les services dns (résolveur et soa), démarrer apache2 sur le serveur www et allumer toutes les machines
 
 - **ping:**  La commande ping sert à vérifier la connectivité réseau entre deux hôtes du meme réseau ou non. Etant donné que le directeur se plaint de ne plus avoir accès au site on va déjà essayer de voir si on peut se connecter avec un ping depuis la machine directeur vers l'url www.woodytoys.lab 
-<img width="669" alt="Capture d’écran 2024-01-01 à 15 54 51" src="https://github.com/leonderyckel/Troubleshooting-avanc-/assets/147375760/a9eea78c-2a23-45a2-86b2-243f0d0c31a6">
+<br><img width="669" alt="Capture d’écran 2024-01-01 à 15 54 51" src="https://github.com/leonderyckel/Troubleshooting-avanc-/assets/147375760/a9eea78c-2a23-45a2-86b2-243f0d0c31a6">
 <br> On voit que le ping ne fonctionne pas et que le serveur n'est pas joignable. Mais si on regarde attentivement on a déjà un premier indicateur de ce qui ne vas pas, la machine directeur essaye de faire un ping sur l'adresse 192.168.0.7 qui n'est pas l'adresse du serveur www (192.168.0.4). On peut donc affirmer que lr problème se trouve au niveau du dns qui ne donne pas la bonne adresse ip pour le nom le domain woodytoys.lab
 
 - **dig:** Cette commande permet d'interroger les serveurs de noms de domaine (DNS) pour divers types d'informations liées au DNS. On va en quelque sorte forcer la requête à passer par le soa en précisant son adresse ip. On va l'utiliser depuis la machine directeur avec un dig @192.168.0.2 www.woodytoys.lab on va mettre l'adresse du soa car c'est que se trouve le fichier de zone woodytoys.lab et on va voir ce que l'on reco
-<img width="639" alt="Capture d’écran 2024-01-01 à 16 20 48" src="https://github.com/leonderyckel/Troubleshooting-avanc-/assets/147375760/fb367e1c-83cb-40fa-ae86-49e24fa401f5">
+<br> <img width="639" alt="Capture d’écran 2024-01-01 à 16 20 48" src="https://github.com/leonderyckel/Troubleshooting-avanc-/assets/147375760/fb367e1c-83cb-40fa-ae86-49e24fa401f5">
 <br> Pour confirmer ce qu'on a obtenu dans le ping, le dig nous renvoie bien que le soa nous dit que le www.woodytoys.lab se trouve à l'adresse 192.168.0.7 ce qui n'est donc pas juste il y a donc un problème dans la configuration du fichier de zone woodytoys.lab
 
 - **Wireshark:** Nous allons voir ce qu'il se passe dans les paquets au niveau du soa quand on fait un dig @192.168.0.2 www.woodytoys.lab
@@ -40,15 +40,15 @@ Suites aux symptômes collecté ci-dessus, on peut affirmer que le problème vie
 
 - **links:** Maintenant que la machine directeur sait faire un ping sur l'adresse www.woodytoys.lab on va maintenant essayer de faire un links pour ouvrir la page car c'est ce qui doit fonctionner au final. links permet d'ouvrir un site en lui donnant son url. On va donc faire un links depuis le poste directeur links http://www.woodytoys.lab pour voir si une page web veut bien s'ouvrir.
 <br><img width="481" alt="Capture d’écran 2024-01-01 à 17 12 14" src="https://github.com/leonderyckel/Troubleshooting-avanc-/assets/147375760/37dcab48-d345-40eb-bc2b-6a1e2f6a3f80">
-- On peut voir que la connexion est refusé il y a donc un problème et on va investiguer dessus avec les commandes suivantes.
+<br> On peut voir que la connexion est refusé il y a donc un problème et on va investiguer dessus avec les commandes suivantes.
 
 - **netstat:** On va donc faire un netstat -a sur la machine www pour voir ce qu'il s'y passe. La commande netstat -a est utilisée pour afficher tous les sockets en écoute ainsi que toutes les connexions établies sur le serveur. Cette commande va nous permettre aussi de voir sur quel port apache écoute.
-<img width="694" alt="Capture d’écran 2024-01-01 à 17 29 39" src="https://github.com/leonderyckel/Troubleshooting-avanc-/assets/147375760/339ff487-d611-43b4-8203-f76cb912d550">
-Voici le résultat de la commande et elle nous donne un bon indicateur du problème: le serveur est en train d'écouter sur l'adresse localhost et sur le port http (80). Le port est donc correct mais le serveur écoute seulement sur l'adresse localhost (127.0.0.1)
+<br> <img width="694" alt="Capture d’écran 2024-01-01 à 17 29 39" src="https://github.com/leonderyckel/Troubleshooting-avanc-/assets/147375760/339ff487-d611-43b4-8203-f76cb912d550">
+<br> Voici le résultat de la commande et elle nous donne un bon indicateur du problème: le serveur est en train d'écouter sur l'adresse localhost et sur le port http (80). Le port est donc correct mais le serveur écoute seulement sur l'adresse localhost (127.0.0.1)
 
 - **Wireshark:** On vas vérifier ce que nous dit wireshark sur le www quand on essaye de faire un links depuis la machine directeur sur http://www.woodytoys.lab
-<img width="688" alt="Capture d’écran 2024-01-01 à 18 33 56" src="https://github.com/leonderyckel/Troubleshooting-avanc-/assets/147375760/a4b3e7d8-b825-443f-b4b2-5294638c31f5">
-Ici, on voit les requêtes tcp où le poste client essaye d'ouvrir la connexion et on voit directement les flags RST/ACK. Ces flags sont utilisés pour fermer une connexion de manière abrupte et envoyé depuis la machine www (192.168.0.4). la machine directeur veut faire une requete http donc par défaut sur le port 80 mais on voit que le serveur renvoie directement ce flag RST/ACK pour fermer directement la connexion car le serveur n'écoute pas sur les adresse autres que localhost (127.0.0.1).
+<br> <img width="688" alt="Capture d’écran 2024-01-01 à 18 33 56" src="https://github.com/leonderyckel/Troubleshooting-avanc-/assets/147375760/a4b3e7d8-b825-443f-b4b2-5294638c31f5">
+<br> Ici, on voit les requêtes tcp où le poste client essaye d'ouvrir la connexion et on voit directement les flags RST/ACK. Ces flags sont utilisés pour fermer une connexion de manière abrupte et envoyé depuis la machine www (192.168.0.4). la machine directeur veut faire une requete http donc par défaut sur le port 80 mais on voit que le serveur renvoie directement ce flag RST/ACK pour fermer directement la connexion car le serveur n'écoute pas sur les adresse autres que localhost (127.0.0.1).
 
 ## Description du problème 2
 
@@ -69,15 +69,15 @@ Le problème ici est que la connexion est refusé quand on veut ouvrir la page a
 ## Collecte des symptômes/Outils utilisé 3
 
 - **links:** Maintenant que la machine directeur sait faire un links http://www.woodytoys.lab on va essayer de faire ce qu'il nous était demandé c'est à dire de savoir faire un links http://www et qu'on puisse y accéder via cet adresse
-<img width="339" alt="Capture d’écran 2024-01-01 à 19 18 01" src="https://github.com/leonderyckel/Troubleshooting-avanc-/assets/147375760/7847b7cb-f1c5-4799-a088-7506d051f97b">
-Cette fois-ci, la commande nous retourne qu'il n'y a pas d'hote trouvé pour cette adresse.
+<br><img width="339" alt="Capture d’écran 2024-01-01 à 19 18 01" src="https://github.com/leonderyckel/Troubleshooting-avanc-/assets/147375760/7847b7cb-f1c5-4799-a088-7506d051f97b">
+<br>Cette fois-ci, la commande nous retourne qu'il n'y a pas d'hote trouvé pour cette adresse.
 
 -**ping:** On va donc essayer de faire un ping sur www et celui ci nous renvoie qu'il ne connait pas de nom ou service pour www.
 
 - **Wireshark:** Pour avoir plus d'informations sur ce qui ne va pas dans la requete ci-dessus on va regarder ce qu'il se passe sur wireshark au niveau du serveur www. Et on voit que rien ne se passe, la requete du links http://www n'arrive donc pas jusqu'à lui. On va donc faire la meme chose mais regarder ce qu'il se passe au niveau du dns pour voir si on a plus d'informations.
 <img width="1335" alt="Capture d’écran 2024-01-01 à 19 25 09" src="https://github.com/leonderyckel/Troubleshooting-avanc-/assets/147375760/4faf4deb-021f-4e9c-99a4-6abd58cd571b">
-<img width="396" alt="Capture d’écran 2024-01-01 à 19 25 47" src="https://github.com/leonderyckel/Troubleshooting-avanc-/assets/147375760/a79694c3-b555-4659-8f38-c162e4060180">
-On peut voir ici que le problème vient du fait que le dns répond qu'il n'y a aucun nom associé à www.woodytoys.tab . Notre requete, donc links http://www ou ping www devient donc www.woodytoys.tab et le dns n'y trouve aucun nom associé dans le soa.
+<br><img width="396" alt="Capture d’écran 2024-01-01 à 19 25 47" src="https://github.com/leonderyckel/Troubleshooting-avanc-/assets/147375760/a79694c3-b555-4659-8f38-c162e4060180">
+<br> On peut voir ici que le problème vient du fait que le dns répond qu'il n'y a aucun nom associé à www.woodytoys.tab . Notre requete, donc links http://www ou ping www devient donc www.woodytoys.tab et le dns n'y trouve aucun nom associé dans le soa.
 
 ## Description du problème 3
 
@@ -94,6 +94,7 @@ Pour résoudre ce problème et sachant que c'est le dhcp qui fournit toutes les 
 
 - Du coté de la machine directeur on va faire un dhclient -r qui va release la bail du dhcp actuel et on va en demander un nouveau avec dhclient pour avoir les informations à jour.
 <br><img width="289" alt="Capture d’écran 2024-01-01 à 19 40 17" src="https://github.com/leonderyckel/Troubleshooting-avanc-/assets/147375760/bb00bce9-c64a-4d87-a28d-7fd1adbc0777">
+
 - Ensuite quand on refait un links http://www on arrive bien sur la meme page que quand on fait avec www.woodytoys.lab c'est donc bon!
 <br><img width="710" alt="Capture d’écran 2024-01-01 à 19 40 46" src="https://github.com/leonderyckel/Troubleshooting-avanc-/assets/147375760/92ec4af1-ef88-4567-b44a-6dc3010e1e3f">
 
