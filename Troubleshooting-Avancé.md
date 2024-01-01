@@ -64,7 +64,7 @@ Le problème ici est que la connexion est refusé quand on veut ouvrir la page a
 
 - Ensuite, pour voir si cela a bien marché on va redémarrer apache avec apache2clt restart et on va faire un links depuis la machine directeur pour voir si cela marche maintenant.
 <br><img width="719" alt="Capture d’écran 2024-01-01 à 18 54 32" src="https://github.com/leonderyckel/Troubleshooting-avanc-/assets/147375760/1943d33d-bdcc-4cd9-9c60-8e3a5ff6e0f4">
-On peut voir que maintenant c'est ok et que la page s'ouvre bien quand on fait un links http://www.woodytoys.lab depuis la machine directeur.
+<br>On peut voir que maintenant c'est ok et que la page s'ouvre bien quand on fait un links http://www.woodytoys.lab depuis la machine directeur.
 
 
 
