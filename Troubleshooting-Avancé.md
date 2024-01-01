@@ -26,18 +26,14 @@ Pourrez-vous faire en sorte que le directeur puisse à nouveau accéder à l'int
 Suites aux symptômes collecté ci-dessus, on peut affirmer que le problème vient du fait que le dns n'arrive pas à donner la bonne adresse ip pour l'url www.woodytoys.lab. Plus particulièrement le soa car comme l'on peut le voir dans la trace wireshark, le fichier de zone n'est surement pas bien configuré et renvoie vers l'adresse 192.168.0.7 alors qu'il devrait nous renvoyer vers l'adresse 192.168.0.4
 
 ## Résolution du problème 1
+- Comme ce qu'on imaginait, le fichier de zone woodytoys est mal configuré pour le www on va donc changer cela pour que le nom de domaine www.woodytoys.lab renvoie vers l'adresse 192.168.0.4 (le serveur web) et non 192.168.0.7 . On va ensuite redémarrer le soa et le relancer pour que tout se mette à jour?
 <br><img width="677" alt="Capture d’écran 2024-01-01 à 16 39 44" src="https://github.com/leonderyckel/Troubleshooting-avanc-/assets/147375760/146c8ad2-0f28-4e3d-8674-e1b7e7a1b186">
-
 <br><img width="395" alt="Capture d’écran 2024-01-01 à 16 40 02" src="https://github.com/leonderyckel/Troubleshooting-avanc-/assets/147375760/d496df2b-c2bd-423f-a13d-cd91532ba239">
-
+- On va refaire un ping sur www.woodytoys.lab depuis la machine directeur et l'on voit bien que ca marche maintenant, le ping fonctionne et va bien vers l'adresse du www donc 192.168.0.4
 <br><img width="715" alt="Capture d’écran 2024-01-01 à 16 44 51" src="https://github.com/leonderyckel/Troubleshooting-avanc-/assets/147375760/c7078318-e4c9-4926-957e-da5be38327b0">
-
+- Pareil avec le dig sur le soa qui nous dit bien que maintenant www.woodytoys.lab est à l'adresse ip 192.168.0.4
 <br><img width="573" alt="Capture d’écran 2024-01-01 à 16 46 18" src="https://github.com/leonderyckel/Troubleshooting-avanc-/assets/147375760/948c5845-d371-480b-9a4d-9f28cff0ffd8">
-
-
+- Petite confirmation avec wireshark au niveau du soa qui renvoie bien 192.168.0.4 cette fois-ci.
 <br><img width="605" alt="Capture d’écran 2024-01-01 à 16 43 17" src="https://github.com/leonderyckel/Troubleshooting-avanc-/assets/147375760/71bb9881-3b52-4d4c-b27b-3e34ed6066ab">
 
 
-
-
-Pour ré
