@@ -36,4 +36,9 @@ Suites aux symptômes collecté ci-dessus, on peut affirmer que le problème vie
 - Petite confirmation avec wireshark au niveau du soa qui renvoie bien 192.168.0.4 cette fois-ci.
 <br><img width="605" alt="Capture d’écran 2024-01-01 à 16 43 17" src="https://github.com/leonderyckel/Troubleshooting-avanc-/assets/147375760/71bb9881-3b52-4d4c-b27b-3e34ed6066ab">
 
+## Collecte des symptômes/Outils utilisé 2
+
+- **links:** Maintenant que la machine directeur sait faire un ping sur l'adresse www.woodytoys.lab on va maintenant essayer de faire un links pour ouvrir la page car c'est ce qui doit fonctionner au final. links permet d'ouvrir un site en lui donnant son url. On va donc faire un links depuis le poste directeur links http://www.woodytoys.lab pour voir si une page web veut bien s'ouvrir.
+<br><img width="481" alt="Capture d’écran 2024-01-01 à 17 12 14" src="https://github.com/leonderyckel/Troubleshooting-avanc-/assets/147375760/37dcab48-d345-40eb-bc2b-6a1e2f6a3f80">
+- On peut voir que la connexion est refusé il y a donc un problème et on va investiguer dessus avec les commandes suivantes.
 
