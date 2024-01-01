@@ -59,7 +59,7 @@ Le problème ici est que la connexion est refusé quand on veut ouvrir la page a
 - Pour résoudre le probème, on va donc aller dans le fichier apache2.conf et on voit que le serveur écoute sur localhost:80
 <br><img width="501" alt="Capture d’écran 2024-01-01 à 18 46 23" src="https://github.com/leonderyckel/Troubleshooting-avanc-/assets/147375760/f8193819-f119-4508-8165-3606f59cdf30">
 
-<br>On va donc modifier cela et juste écrire Listen 80
+- On va donc modifier cela et juste écrire Listen 80
 <br><img width="461" alt="Capture d’écran 2024-01-01 à 18 50 58" src="https://github.com/leonderyckel/Troubleshooting-avanc-/assets/147375760/2ca4058a-8285-4e78-8a03-2cae62b4c3a5">
 
 - Ensuite, pour voir si cela a bien marché on va redémarrer apache avec apache2clt restart et on va faire un links depuis la machine directeur pour voir si cela marche maintenant.
