@@ -59,7 +59,7 @@ Le problème ici est que la connexion est refusé quand on veut ouvrir la page a
 - Pour résoudre le probème, on va donc aller dans le fichier apache2.conf et on voit que le serveur écoute sur localhost:80
 <br><img width="501" alt="Capture d’écran 2024-01-01 à 18 46 23" src="https://github.com/leonderyckel/Troubleshooting-avanc-/assets/147375760/f8193819-f119-4508-8165-3606f59cdf30">
 
-- On va donc modifier cela et juste écrire Listen 80
+- On va donc modifier cela et juste écrire Listen 80 pour que le serveur écoute toutes les adresses sur le port 80
 <br><img width="461" alt="Capture d’écran 2024-01-01 à 18 50 58" src="https://github.com/leonderyckel/Troubleshooting-avanc-/assets/147375760/2ca4058a-8285-4e78-8a03-2cae62b4c3a5">
 
 - Ensuite, pour voir si cela a bien marché on va redémarrer apache avec apache2clt restart et on va faire un links depuis la machine directeur pour voir si cela marche maintenant.
@@ -67,6 +67,35 @@ Le problème ici est que la connexion est refusé quand on veut ouvrir la page a
 <br>On peut voir que maintenant c'est ok et que la page s'ouvre bien quand on fait un links http://www.woodytoys.lab depuis la machine directeur.
 
 ## Collecte des symptômes/Outils utilisé 3
+
+- **links:** Maintenant que la machine directeur sait faire un links http://www.woodytoys.lab on va essayer de faire ce qu'il nous était demandé c'est à dire de savoir faire un links http://www et qu'on puisse y accéder via cet adresse
+<img width="339" alt="Capture d’écran 2024-01-01 à 19 18 01" src="https://github.com/leonderyckel/Troubleshooting-avanc-/assets/147375760/7847b7cb-f1c5-4799-a088-7506d051f97b">
+Cette fois-ci, la commande nous retourne qu'il n'y a pas d'hote trouvé pour cette adresse.
+
+-**ping:** On va donc essayer de faire un ping sur www et celui ci nous renvoie qu'il ne connait pas de nom ou service pour www.
+
+- **Wireshark:** Pour avoir plus d'informations sur ce qui ne va pas dans la requete ci-dessus on va regarder ce qu'il se passe sur wireshark au niveau du serveur www. Et on voit que rien ne se passe, la requete du links http://www n'arrive donc pas jusqu'à lui. On va donc faire la meme chose mais regarder ce qu'il se passe au niveau du dns pour voir si on a plus d'informations.
+<img width="1335" alt="Capture d’écran 2024-01-01 à 19 25 09" src="https://github.com/leonderyckel/Troubleshooting-avanc-/assets/147375760/4faf4deb-021f-4e9c-99a4-6abd58cd571b">
+<img width="396" alt="Capture d’écran 2024-01-01 à 19 25 47" src="https://github.com/leonderyckel/Troubleshooting-avanc-/assets/147375760/a79694c3-b555-4659-8f38-c162e4060180">
+On peut voir ici que le problème vient du fait que le dns répond qu'il n'y a aucun nom associé à www.woodytoys.tab . Notre requete, donc links http://www ou ping www devient donc www.woodytoys.tab et le dns n'y trouve aucun nom associé dans le soa.
+
+## Description du problème 3
+
+Le problème ici est que quand le client fait une requete vers www cela se tranforme automatiquement en www.woodytoys.tab ce qui n'est pas bon car nous voulons joindre le nom de domaine www.woodytoys.lab . Le poste directeur rajoute donc automatiquement woodytoys.tab à www ce qui ne marche donc pas.
+
+## Résolution du problème 3
+
+Pour résoudre ce problème et sachant que c'est le dhcp qui fournit toutes les informations sur le réseau au poste directeur, on va donc aller dans son fichier dhcpd.conf et aller modifier l'information qui est mauvaise. On voit bien que dans les option domain-name, le dhcp donne comme info woodytoys.tab alors que ca devrait etre woodytoys.lab on va donc changer cela.
+<img width="545" alt="Capture d’écran 2024-01-01 à 19 35 19" src="https://github.com/leonderyckel/Troubleshooting-avanc-/assets/147375760/ef2497fc-f230-4db5-adae-18cb63562c24">
+
+<img width="406" alt="Capture d’écran 2024-01-01 à 19 37 26" src="https://github.com/leonderyckel/Troubleshooting-avanc-/assets/147375760/9441b30c-3e64-4a4b-af09-6c17e7219f1a">
+
+<img width="326" alt="Capture d’écran 2024-01-01 à 19 39 26" src="https://github.com/leonderyckel/Troubleshooting-avanc-/assets/147375760/b09be03a-29b3-44b2-b552-2d8f901c41ec">
+
+<img width="289" alt="Capture d’écran 2024-01-01 à 19 40 17" src="https://github.com/leonderyckel/Troubleshooting-avanc-/assets/147375760/bb00bce9-c64a-4d87-a28d-7fd1adbc0777">
+
+<img width="710" alt="Capture d’écran 2024-01-01 à 19 40 46" src="https://github.com/leonderyckel/Troubleshooting-avanc-/assets/147375760/92ec4af1-ef88-4567-b44a-6dc3010e1e3f">
+
 
 
 
