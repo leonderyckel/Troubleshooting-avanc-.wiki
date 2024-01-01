@@ -72,7 +72,7 @@ Le problème ici est que la connexion est refusé quand on veut ouvrir la page a
 <br><img width="339" alt="Capture d’écran 2024-01-01 à 19 18 01" src="https://github.com/leonderyckel/Troubleshooting-avanc-/assets/147375760/7847b7cb-f1c5-4799-a088-7506d051f97b">
 <br>Cette fois-ci, la commande nous retourne qu'il n'y a pas d'hote trouvé pour cette adresse.
 
--**ping:** On va donc essayer de faire un ping sur www et celui ci nous renvoie qu'il ne connait pas de nom ou service pour www.
+- **ping:** On va donc essayer de faire un ping sur www et celui ci nous renvoie qu'il ne connait pas de nom ou service pour www.
 
 - **Wireshark:** Pour avoir plus d'informations sur ce qui ne va pas dans la requete ci-dessus on va regarder ce qu'il se passe sur wireshark au niveau du serveur www. Et on voit que rien ne se passe, la requete du links http://www n'arrive donc pas jusqu'à lui. On va donc faire la meme chose mais regarder ce qu'il se passe au niveau du dns pour voir si on a plus d'informations.
 <img width="1335" alt="Capture d’écran 2024-01-01 à 19 25 09" src="https://github.com/leonderyckel/Troubleshooting-avanc-/assets/147375760/4faf4deb-021f-4e9c-99a4-6abd58cd571b">
