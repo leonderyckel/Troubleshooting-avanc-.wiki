@@ -46,3 +46,10 @@ Suites aux symptômes collecté ci-dessus, on peut affirmer que le problème vie
 <img width="694" alt="Capture d’écran 2024-01-01 à 17 29 39" src="https://github.com/leonderyckel/Troubleshooting-avanc-/assets/147375760/339ff487-d611-43b4-8203-f76cb912d550">
 Voici le résultat de la commande et elle nous donne un bon indicateur du problème: le serveur est en train d'écouter sur l'adresse localhost et sur le port http (80). Le port est donc correct mais le serveur écoute seulement sur l'adresse localhost (127.0.0.1)
 
+- **Wireshark:** On vas vérifier ce que nous dit wireshark sur le www quand on essaye de faire un links depuis la machine directeur sur http://www.woodytoys.lab
+<img width="688" alt="Capture d’écran 2024-01-01 à 18 33 56" src="https://github.com/leonderyckel/Troubleshooting-avanc-/assets/147375760/a4b3e7d8-b825-443f-b4b2-5294638c31f5">
+Ici, on voit les requêtes tcp où le poste client essaye d'ouvrir la connexion et on voit directement les flags RST/ACK. Ces flags sont utilisés pour fermer une connexion de manière abrupte et envoyé depuis la machine www (192.168.0.4). la machine directeur veut faire une requete http donc par défaut sur le port 80 mais on voit que le serveur renvoie directement ce flag RST/ACK pour fermer directment la connexion car le serveur n'écoute pas sur les adresse autres que localhost (127.0.0.1).
+
+## Description du problème 2
+
+
