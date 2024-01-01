@@ -48,8 +48,26 @@ Voici le résultat de la commande et elle nous donne un bon indicateur du probl�
 
 - **Wireshark:** On vas vérifier ce que nous dit wireshark sur le www quand on essaye de faire un links depuis la machine directeur sur http://www.woodytoys.lab
 <img width="688" alt="Capture d’écran 2024-01-01 à 18 33 56" src="https://github.com/leonderyckel/Troubleshooting-avanc-/assets/147375760/a4b3e7d8-b825-443f-b4b2-5294638c31f5">
-Ici, on voit les requêtes tcp où le poste client essaye d'ouvrir la connexion et on voit directement les flags RST/ACK. Ces flags sont utilisés pour fermer une connexion de manière abrupte et envoyé depuis la machine www (192.168.0.4). la machine directeur veut faire une requete http donc par défaut sur le port 80 mais on voit que le serveur renvoie directement ce flag RST/ACK pour fermer directment la connexion car le serveur n'écoute pas sur les adresse autres que localhost (127.0.0.1).
+Ici, on voit les requêtes tcp où le poste client essaye d'ouvrir la connexion et on voit directement les flags RST/ACK. Ces flags sont utilisés pour fermer une connexion de manière abrupte et envoyé depuis la machine www (192.168.0.4). la machine directeur veut faire une requete http donc par défaut sur le port 80 mais on voit que le serveur renvoie directement ce flag RST/ACK pour fermer directement la connexion car le serveur n'écoute pas sur les adresse autres que localhost (127.0.0.1).
 
 ## Description du problème 2
+
+Le problème ici est que la connexion est refusé quand on veut ouvrir la page avec un links http://www.woodytoys.lab le problème vient du fait que le serveur est mal configuré car meme si il écoute bien sur le bon port (80), port par défaut pour les requêtes http, il n'écoute que sur l'adresse localhost qui est équivalent àl'adresse 127.0.0.1 . Le poste directeur se trouvant dans mon cas à l'adresse 192.168.0.34 (assigné par le dhcp) ne peut donc pas ouvrir la page web car le serveur n'est pas en écoute desssus.
+
+## Résolution du problème 2
+
+- Pour résoudre le probème, on va donc aller dans le fichier apache2.conf et on voit que le serveur écoute sur localhost:80
+<img width="501" alt="Capture d’écran 2024-01-01 à 18 46 23" src="https://github.com/leonderyckel/Troubleshooting-avanc-/assets/147375760/f8193819-f119-4508-8165-3606f59cdf30">
+
+<br>On va donc modifier cela et juste écrire Listen 80
+
+<img width="461" alt="Capture d’écran 2024-01-01 à 18 50 58" src="https://github.com/leonderyckel/Troubleshooting-avanc-/assets/147375760/2ca4058a-8285-4e78-8a03-2cae62b4c3a5">
+
+- Ensuite, pour voir si cela a bien marché on va redémarrer apache avec apache2clt restart et on va faire un links depuis la machine directeur pour voir si cela marche maintenant.
+<img width="719" alt="Capture d’écran 2024-01-01 à 18 54 32" src="https://github.com/leonderyckel/Troubleshooting-avanc-/assets/147375760/1943d33d-bdcc-4cd9-9c60-8e3a5ff6e0f4">
+On peut voir que maintenant c'est ok et que la page s'ouvre bien quand on fait un links http://www.woodytoys.lab depuis la machine directeur.
+
+
+
 
 
