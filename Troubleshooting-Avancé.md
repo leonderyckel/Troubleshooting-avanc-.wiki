@@ -42,3 +42,7 @@ Suites aux symptômes collecté ci-dessus, on peut affirmer que le problème vie
 <br><img width="481" alt="Capture d’écran 2024-01-01 à 17 12 14" src="https://github.com/leonderyckel/Troubleshooting-avanc-/assets/147375760/37dcab48-d345-40eb-bc2b-6a1e2f6a3f80">
 - On peut voir que la connexion est refusé il y a donc un problème et on va investiguer dessus avec les commandes suivantes.
 
+- **netstat:** On va donc faire un netstat -a sur la machine www pour voir ce qu'il s'y passe. La commande netstat -a est utilisée pour afficher tous les sockets en écoute ainsi que toutes les connexions établies sur le serveur. Cette commande va nous permettre aussi de voir sur quel port apache écoute.
+<img width="694" alt="Capture d’écran 2024-01-01 à 17 29 39" src="https://github.com/leonderyckel/Troubleshooting-avanc-/assets/147375760/339ff487-d611-43b4-8203-f76cb912d550">
+Voici le résultat de la commande et elle nous donne un bon indicateur du problème: le serveur est en train d'écouter sur l'adresse localhost et sur le port http (80). Le port est donc correct mais le serveur écoute seulement sur l'adresse localhost (127.0.0.1)
+
