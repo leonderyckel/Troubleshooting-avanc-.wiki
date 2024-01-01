@@ -4,7 +4,7 @@ Problème: Le directeur a l'habitude d'accéder au site web interne de l'entrepr
 Récemment, l'administrateur système a été renvoyé suite à une faute grave.  Il semblerait qu'il soit parti en laissant quelques "surprises" dans les configurations.  
 Pourrez-vous faire en sorte que le directeur puisse à nouveau accéder à l'intranet selon ses habitudes?  
 
-## Collecte des symptômes/Outils utilisé
+## Collecte des symptômes/Outils utilisé 1
 
 - On va d'abord activer le dhcp pour que le poste client puisse avoir une adresse ip et ensuite on va activer les services dns (résolveur et soa), démarrer apache2 sur le serveur www et allumer toutes les machines
 
@@ -19,4 +19,9 @@ Pourrez-vous faire en sorte que le directeur puisse à nouveau accéder à l'int
 - **Wireshark:** Nous allons voir ce qu'il se passe dans les paquets au niveau du soa quand on fait un dig @192.168.0.2 www.woodytoys.lab
 <img width="1219" alt="Capture d’écran 2024-01-01 à 16 24 20" src="https://github.com/leonderyckel/Troubleshooting-avanc-/assets/147375760/ac7e5a24-bf40-402a-a5f5-a837b2e09d8c">
 <img width="559" alt="Capture d’écran 2024-01-01 à 16 24 51" src="https://github.com/leonderyckel/Troubleshooting-avanc-/assets/147375760/1e57e64e-d9fe-4625-9a31-bb7414913e13">
+<br> On peut voir dans cette trace que le soa répond bien à la machine directeur et lui dis que pour lui l'ip pour l'url www.woodytoys.lab est 192.168.0.7 car c'est comme ca que c'est configuré dans son fichier de zone.
+
+## Description du problème 1
+
+Suites aux symptômes collecté ci-dessus, on peut affirmer que le problème vient du fait que le dns n'arrive pas à donner la bonne adresse ip pour l'url www.woodytoys.lab. Plus particulièrement le soa car comme l'on peut le voir dans la trace wireshark, le fichier de zone n'est surement pas bien configuré et renvoie vers l'adresse 192.168.0.7 alors qu'il devrait nous renvoyer vers l'adresse 192.168.0.4
 
